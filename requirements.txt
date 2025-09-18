@@ -1,0 +1,5 @@
+sqlite3  # Ya viene con Python, no necesita instalación
+datetime # Para manejo de fechas
+csv      # Para exportar/importar datos
+tabulate # Para mostrar tablas bonitas
+matplotlib # Para gráficos (opcional)

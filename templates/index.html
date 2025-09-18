@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="balance-card {% if balance >= 0 %}positive{% else %}negative{% endif %}">
+        <h2><i class="fas fa-wallet"></i> Balance Actual</h2>
+        <p class="balance-amount">${{ "%.2f"|format(balance) }}</p>
+        <p class="balance-status">
+            {% if balance >= 0 %}✅ Positivo{% else %}⚠️ Negativo{% endif %}
+        </p>
+    </div>
+
+    <div class="quick-actions">
+        <a href="{{ url_for('agregar_transaccion') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Agregar Transacción
+        </a>
+        <a href="{{ url_for('ver_transacciones') }}" class="btn btn-secondary">
+            <i class="fas fa-list"></i> Ver Todas
+        </a>
+    </div>
+
+    <div class="recent-transactions">
+        <h3><i class="fas fa-history"></i> Últimas Transacciones</h3>
+        {% if transacciones %}
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Categoría</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trans in transacciones %}
+                    <tr class="{{ 'ingreso' if trans[1] == 'ingreso' else 'gasto' }}">
+                        <td>
+                            {% if trans[1] == 'ingreso' %}
+                                <i class="fas fa-arrow-down green"></i> Ingreso
+                            {% else %}
+                                <i class="fas fa-arrow-up red"></i> Gasto
+                            {% endif %}
+                        </td>
+                        <td>{{ trans[2] }}</td>
+                        <td>${{ "%.2f"|format(trans[3]) }}</td>
+                        <td>{{ trans[5] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay transacciones registradas</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
